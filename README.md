@@ -1,36 +1,20 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Derail
 
-## Getting Started
+DaVinci Resolve–styled TTRPG campaign planner: **Draft**, **Write**, **Roam**, **Wrangle**, **The Deck**, **Launch**, plus **Yes, And** (SiliconFlow) sidebar. Campaign data is **local-first** (IndexedDB + JSON export). Optional **Supabase** auth stores account session; run `supabase/migrations/001_init.sql` for `user_preferences`.
 
-First, run the development server:
+## Setup
 
 ```bash
+npm install
+cp .env.local.example .env.local
+# Fill Supabase URL/key; add SILICONFLOW_API_KEY for AI sidebar.
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+- **Export:** `⌘S` / `Ctrl+S` in a campaign, or the Export button (shows estimated JSON size).
+- **Auto-save:** IndexedDB every ~30s; header shows stale warning after ~10 minutes.
+- **Max campaigns:** 6 (dashboard).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Stack
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Next.js (App Router), Tailwind + shadcn, Zustand, Tiptap, react-konva, Blockly, react-grid-layout, idb-keyval, Supabase SSR client.
